@@ -1,0 +1,88 @@
+.app-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.app-card::after {
+ pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.3) 10%, transparent 11%);
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+.app-card:active::after {
+  opacity: 1;
+}
+
+
+/* Left clickable area */
+.app-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Logo container */
+.app-card-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.app-card-logo img {
+  width: 40px;      /* fixed width */
+  height: 40px;     /* fixed height */
+  object-fit: contain;
+  display: block;
+}
+
+/* App name */
+.app-card-name {
+  font-size: 18px;
+  font-weight: 500;
+  color: #f5f5f5;
+}
+
+/* Delete button */
+.delete-btn {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ef4444;
+  border: none;
+  cursor: pointer;
+}
+
+/* === SVG / PNG ICON MASK (UNIFORM ICONS) === */
+.icon-mask {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+
+  border-radius: 50%;
+ background: color-mix(in oklab, var(--accent), black 30%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.icon-mask img,
+.icon-mask svg {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+
+  /* makes SVG monochrome-capable */
+  fill: currentColor;
+}
+

@@ -1,0 +1,153 @@
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+}
+:root {
+   --accent: oklch(62% 0.2 260);
+  --icon-bg: radial-gradient(
+    circle at top,
+    #2563eb,
+    #1e3a8a
+  );
+}
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --accent: oklch(62% 0.2 260);
+    --icon-bg: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  }
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;   /* horizontal center */
+  align-items: center;       /* vertical center */
+  background: radial-gradient(
+    circle at top,
+    #111827,
+    #020617 70%
+  );
+}
+
+.app-container {
+  width: 100%;
+  max-width: 420px;     /* perfect phone width */
+  margin: 16px;
+  padding: 28px;
+  border-radius: 24px;
+
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- HEADER ---------- */
+.app-header {
+  margin: 0;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  color: #4f6cff;
+  letter-spacing: 0.4px;
+}
+
+.app-subtitle {
+  text-align: center;
+  margin: 6px 0 22px;
+  font-size: 13px;
+  color: #b8bdff;
+  opacity: 0.85;
+}
+
+/* ---------- APP CARD LIST ---------- */
+.app-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- ADD BUTTON ---------- */
+.add-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #2d4cff, #4f6cff);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(79, 108, 255, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 36px rgba(79, 108, 255, 0.55);
+}
+
+/* ---------- FORM ---------- */
+.form-container {
+  margin-top: 16px;
+}
+
+.app-input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  outline: none;
+}
+
+.app-input::placeholder {
+  color: #aaa;
+}
+
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  background: #4f6cff;
+  color: #fff;
+  cursor: pointer;
+}

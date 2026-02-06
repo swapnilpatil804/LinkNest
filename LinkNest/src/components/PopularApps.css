@@ -1,0 +1,139 @@
+.popular-overlay {
+  animation: fadeIn 0.25s ease forwards;
+}
+
+.popular-container {
+  animation: scaleUp 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popular-container h2 {
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+ justify-items: center;
+}
+/* Auto-center when few items */
+.apps-grid:has(.popular-app-card:nth-child(1):last-child),
+.apps-grid:has(.popular-app-card:nth-child(2):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(90px, max-content));
+  justify-content: center;
+}
+
+/* FIX: lock card size */
+.popular-app-card {
+  transition: all 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* FIX: lock icon size */
+.popular-app-card img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.popular-app-card.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: grayscale(100%);
+}
+
+/* FIX: text alignment */
+.popular-app-card span {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.popular-item {
+  background: #161616;
+  border-radius: 14px;
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.popular-item .icon-wrapper {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+  background: #000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.popular-item img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
+
+
+.popular-item span {
+  font-size: 12px;
+  color: #e5e5e5;
+  text-align: center;
+}
+
+.close-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+.popular-app-card:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.6);
+}
+.popular-app-card.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
